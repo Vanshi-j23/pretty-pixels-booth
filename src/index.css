@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Coquette Design System - Soft pinks, creams, and romantic vibes 🎀 */
+
+@layer base {
+  :root {
+    --background: 15 50% 98%;
+    --foreground: 350 20% 25%;
+
+    --card: 15 40% 97%;
+    --card-foreground: 350 20% 25%;
+
+    --popover: 15 40% 97%;
+    --popover-foreground: 350 20% 25%;
+
+    --primary: 350 45% 75%;
+    --primary-foreground: 350 20% 20%;
+
+    --secondary: 20 30% 95%;
+    --secondary-foreground: 350 20% 30%;
+
+    --muted: 20 20% 92%;
+    --muted-foreground: 350 15% 50%;
+
+    --accent: 350 50% 88%;
+    --accent-foreground: 350 30% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 350 30% 88%;
+    --input: 350 30% 88%;
+    --ring: 350 45% 75%;
+
+    --radius: 1rem;
+
+    /* Coquette custom colors */
+    --coquette-cream: 30 60% 97%;
+    --coquette-blush: 350 60% 88%;
+    --coquette-rose: 350 45% 75%;
+    --coquette-dusty: 350 35% 70%;
+    --coquette-text: 350 20% 35%;
+    --coquette-soft: 20 40% 96%;
+  }
+
+  .dark {
+    --background: 350 15% 12%;
+    --foreground: 30 30% 95%;
+
+    --card: 350 15% 15%;
+    --card-foreground: 30 30% 95%;
+
+    --popover: 350 15% 15%;
+    --popover-foreground: 30 30% 95%;
+
+    --primary: 350 45% 70%;
+    --primary-foreground: 350 15% 10%;
+
+    --secondary: 350 20% 20%;
+    --secondary-foreground: 30 30% 95%;
+
+    --muted: 350 15% 20%;
+    --muted-foreground: 350 20% 65%;
+
+    --accent: 350 30% 25%;
+    --accent-foreground: 30 30% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 350 20% 25%;
+    --input: 350 20% 25%;
+    --ring: 350 45% 70%;
+
+    --coquette-cream: 30 20% 15%;
+    --coquette-blush: 350 30% 25%;
+    --coquette-rose: 350 40% 50%;
+    --coquette-dusty: 350 30% 45%;
+    --coquette-text: 30 30% 90%;
+    --coquette-soft: 350 15% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-quicksand;
+  }
+}
+
+@layer components {
+  /* Glass card with soft pink tint */
+  .coquette-card {
+    @apply bg-card/80 backdrop-blur-sm border-2 border-primary/30 rounded-2xl shadow-sm;
+  }
+
+  /* Elegant button with bow-like styling */
+  .coquette-btn {
+    @apply px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium 
+           shadow-sm hover:shadow-md transition-all duration-200 
+           hover:scale-105 active:scale-95;
+  }
+
+  .coquette-btn-secondary {
+    @apply px-5 py-2.5 rounded-full bg-secondary text-secondary-foreground font-medium 
+           border-2 border-primary/20 hover:border-primary/40 
+           transition-all duration-200 hover:scale-105;
+  }
+
+  /* Chip/tag styling */
+  .coquette-chip {
+    @apply px-4 py-2 rounded-full border-2 border-primary/20 bg-card/50 
+           text-foreground font-medium transition-all duration-200 
+           hover:border-primary/40 hover:bg-primary/10;
+  }
+
+  .coquette-chip-active {
+    @apply bg-primary/20 border-primary/50 text-primary-foreground;
+  }
+
+  /* Decorative bow ribbon effect */
+  .bow-accent::before {
+    content: '🎀';
+    @apply absolute -top-3 left-1/2 -translate-x-1/2 text-xl;
+  }
+
+  /* Heart pattern background */
+  .heart-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 17.5l-1.5-1.4C4.1 12.3 1 9.5 1 6.2 1 3.5 3.2 1.5 5.9 1.5c1.5 0 3 .7 4.1 1.9 1.1-1.2 2.6-1.9 4.1-1.9 2.7 0 4.9 2 4.9 4.7 0 3.3-3.1 6.1-7.5 9.9L10 17.5z' fill='%23E8B4B8' fill-opacity='0.15'/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+  }
+
+  /* Sparkle animation */
+  @keyframes sparkle {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  /* Float animation for decorations */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Confetti hearts */
+  .confetti-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .confetti {
+    position: absolute;
+    animation: floatDown 1200ms ease-in forwards;
+    font-size: 22px;
+  }
+
+  @keyframes floatDown {
+    0% {
+      transform: translateY(-20%) rotate(0deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(120%) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Scalloped border decoration */
+  .scallop-border {
+    background-image: radial-gradient(circle at 10px -5px, transparent 12px, hsl(var(--primary) / 0.3) 13px);
+    background-size: 20px 8px;
+    background-position: 0 100%;
+    background-repeat: repeat-x;
+    padding-bottom: 8px;
+  }
+}
+
+@layer utilities {
+  .font-dancing {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .font-quicksand {
+    font-family: 'Quicksand', sans-serif;
+  }
+}
